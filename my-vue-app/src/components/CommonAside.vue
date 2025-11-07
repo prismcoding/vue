@@ -12,7 +12,6 @@
         <el-icon><User /></el-icon>
         <span>学生管理</span>
       </template>
-      <!-- 正确路径：/student/grade1 -->
       <el-menu-item index="/student/grade1">一年级</el-menu-item>
       <el-menu-item index="/student/grade2">二年级</el-menu-item>
       <el-menu-item index="/student/grade3">三年级</el-menu-item>
@@ -24,7 +23,6 @@
         <el-icon><School /></el-icon>
         <span>班级管理</span>
       </template>
-      <!-- 正确路径：/class/grade1 -->
       <el-menu-item index="/class/grade1">一年级班级</el-menu-item>
       <el-menu-item index="/class/grade2">二年级班级</el-menu-item>
       <el-menu-item index="/class/grade3">三年级班级</el-menu-item>

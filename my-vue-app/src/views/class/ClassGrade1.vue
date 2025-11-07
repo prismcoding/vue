@@ -29,7 +29,7 @@
       <el-button type="primary" @click="handleAdd" style="margin-left: 10px">新增班级</el-button>
     </div>
 
-    <!-- 班级表格（带复选框） -->
+    <!-- 班级表格 -->
     <el-table 
       :data="classList" 
       border 

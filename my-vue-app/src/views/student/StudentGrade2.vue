@@ -182,10 +182,15 @@ const loadClassList = async () => {
 
 // 加载学生列表
 const loadStudentList = async () => {
+
+  //页码校验
+  const page = Math.max(currentPage.value, 1)
+  const size = Math.min(Math.max(pageSize.value, 1), 100)
+
   const res = await getStudentList({
-    page: currentPage.value,
-    size: pageSize.value,
-    grade: 2,
+    page,
+    size:pageSize.value,
+    grade: 1,
     classId: selectedClassId.value,
     name: searchName.value
   })
