@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Node",  // 关键：使用 Node 模块解析规则
+    "baseUrl": ".",  // 基础路径为项目根目录
+    "paths": {
+      "@/*": ["src/*"]  // 配置 @ 别名指向 src 目录
+    },
+    "esModuleInterop": true  // 允许默认导入
+  },
+  "include": ["src/**/*"],  // 包含 src 目录下的所有文件
+  "exclude": ["node_modules"]
+}
