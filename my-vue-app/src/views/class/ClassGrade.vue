@@ -1,6 +1,6 @@
 <template>
   <div class="class-page">
-    <h2>一年级班级管理</h2>
+    <h2>{{ currentTitle }}</h2>
     
     <!-- 搜索区 + 批量删除按钮 -->
     <div class="operate-bar">
@@ -37,6 +37,7 @@
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="55"></el-table-column>
+      <el-table-column prop="id" label="ID" width="80"></el-table-column>
       <el-table-column prop="name" label="班级名称" width="200"></el-table-column>
       <el-table-column prop="headTeacher" label="班主任" width="200"></el-table-column>
       <el-table-column label="操作" width="200">
@@ -66,9 +67,15 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getClassList, addClass, editClass, deleteClass, checkClassHasStudent } from '@/api/class'
+
+// 路由相关
+const route = useRoute()
+const currentGrade = ref(1)
+const currentTitle = ref('一年级班级')
 
 // 班级列表
 const classList = ref([])
@@ -84,7 +91,7 @@ const form = reactive({
   id: '',
   name: '',
   headTeacher: '',
-  grade: 3
+  grade: currentGrade.value 
 })
 
 // 监听表格勾选
@@ -132,16 +139,21 @@ const handleBatchDelete = async () => {
 // 加载班级列表
 const loadClassList = async () => {
   const res = await getClassList({
-    grade: 3,
+    grade: currentGrade.value, // 使用路由获取的年级
     name: searchName.value
   })
-  classList.value = res.data
+  classList.value = res.data || [] // 确保数组类型
 }
 
 // 新增班级
 const handleAdd = () => {
   dialogTitle.value = '新增班级'
-  Object.assign(form, { id: '', name: '', headTeacher: '' })
+  Object.assign(form, { 
+    id: '', 
+    name: '', 
+    headTeacher: '',
+    grade: currentGrade.value // 动态设置年级
+  })
   dialogVisible.value = true
 }
 
@@ -183,6 +195,18 @@ const handleDelete = async (row) => {
     }
   }
 }
+
+// 路由监听
+watch(
+  () => route.meta,
+  (meta) => {
+    currentGrade.value = meta.grade || 1 // 从路由元信息获取年级
+    currentTitle.value = meta.title || '班级管理' // 从路由元信息获取标题
+    form.grade = currentGrade.value // 更新表单年级
+    loadClassList() // 重新加载对应年级数据
+  },
+  { immediate: true }
+)
 
 onMounted(loadClassList)
 </script>
